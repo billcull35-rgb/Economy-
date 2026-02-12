@@ -12,13 +12,19 @@ Deterministic turn-based macroeconomy simulation prototype with:
 python engine.py --players 4 --turns 20 --seed 7
 ```
 
-## Run browser-friendly local viewer
+## Run browser game (turn-by-turn)
 
 ```bash
 python web_runner.py
 ```
 
-Then open `http://localhost:8000` in Chrome and click **Run**.
+Then open `http://localhost:8000` in Chrome.
+
+In the browser UI you can:
+- Start a deterministic game with Players + Seed.
+- Choose **your** policy choices each turn for player P1.
+- Click **Play 1 Turn** to advance one turn.
+- Click map regions to view per-player dashboard popups/log details.
 
 ## Run tests
 

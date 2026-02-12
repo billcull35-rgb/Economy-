@@ -5,7 +5,7 @@ import copy
 import math
 import random
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 from config import (
     BASE_DERIVED,
@@ -161,7 +161,7 @@ class EconomyGame:
                 break
         return alloc
 
-    def run_turn(self) -> Dict:
+    def run_turn(self, choice_overrides: Optional[Dict[str, PlayerChoice]] = None) -> Dict:
         self.turn += 1
         draw = self.draw_event()
         self.world.S_world = draw["S"]
@@ -173,7 +173,10 @@ class EconomyGame:
         choices: Dict[str, PlayerChoice] = {}
 
         for p in self.players:
-            choice = self.choose_ai(p)
+            if choice_overrides and p.name in choice_overrides:
+                choice = choice_overrides[p.name]
+            else:
+                choice = self.choose_ai(p)
             choices[p.name] = choice
             structure = STRUCTURES[p.structure]
             wheel = WHEELS[choice.wheel]

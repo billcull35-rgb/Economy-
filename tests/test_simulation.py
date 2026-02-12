@@ -41,5 +41,25 @@ class SimulationInvariantTests(unittest.TestCase):
                 self.assertAlmostEqual(lhs, rhs, delta=2e-4)
 
 
+
+
+    def test_human_choice_override_applies(self):
+        from engine import PlayerChoice
+
+        game = EconomyGame(EconomyGame.default_players(3), seed=9)
+        choice = PlayerChoice(
+            wheel="External",
+            demand_stance="Austerity",
+            monetary_stance="Tighten",
+            credibility="Independent",
+            policy_card="Trade Facilitation",
+            upgrade_system="Logistics",
+        )
+        out = game.run_turn(choice_overrides={"P1": choice})
+        p1 = next(p for p in out["players"] if p["name"] == "P1")
+        self.assertEqual(p1["choice"].wheel, "External")
+        self.assertEqual(p1["choice"].demand_stance, "Austerity")
+        self.assertEqual(p1["choice"].monetary_stance, "Tighten")
+
 if __name__ == "__main__":
     unittest.main()
