@@ -1,0 +1,81 @@
+{
+  "baselines": {
+    "P0": {
+      "Land": 1.0,
+      "Food": 1.0,
+      "Energy": 1.0,
+      "Capital": 1.0,
+      "Freight": 1.0,
+      "Consumer": 1.0,
+      "Credit": 1.0,
+      "Software": 1.0
+    }
+  },
+  "macro": {
+    "ir": {"mu": 0.0, "phi": 0.15, "sigma": 0.02},
+    "cd": {"mu": 0.0, "phi": 0.10, "sigma": 0.02},
+    "id": {"mu": 0.0, "phi": 0.10, "sigma": 0.02},
+    "ep": {"mu": 0.0, "phi": 0.12, "sigma": 0.02},
+    "lt": {"mu": 0.0, "phi": 0.10, "sigma": 0.02},
+    "rp": {"mu": 0.0, "phi": 0.08, "sigma": 0.015}
+  },
+  "household": {
+    "D0_hh": {"Land": 40, "Food": 55, "Energy": 35, "Consumer": 50},
+    "eta": {"Land": 0.6, "Food": 0.8, "Energy": 0.7, "Consumer": 1.0},
+    "eps": {"Land": 0.4, "Food": 0.5, "Energy": 0.6, "Consumer": 0.8}
+  },
+  "wage": {"W0": 1.0, "lambda_F": 0.25, "lambda_L": 0.20},
+  "economy": {"iterations": 3, "omega": 0.6},
+  "price_adjustment": {"alpha": 0.08, "floor": 0.05},
+  "competition": {
+    "Pref": {"Land": 1.0, "Food": 1.0, "Energy": 1.0, "Capital": 1.0, "Freight": 1.0, "Consumer": 1.0, "Credit": 1.0, "Software": 1.0},
+    "gamma": {"Land": 0.3, "Food": 0.3, "Energy": 0.3, "Capital": 0.3, "Freight": 0.3, "Consumer": 0.3, "Credit": 0.3, "Software": 0.3},
+    "delta": {"Land": 0.10, "Food": 0.10, "Energy": 0.10, "Capital": 0.10, "Freight": 0.10, "Consumer": 0.10, "Credit": 0.10, "Software": 0.10},
+    "beta": {"Land": 1.0, "Food": 1.0, "Energy": 1.0, "Capital": 1.0, "Freight": 1.0, "Consumer": 1.0, "Credit": 1.0, "Software": 1.0},
+    "theta": {"Land": 0.2, "Food": 0.2, "Energy": 0.2, "Capital": 0.2, "Freight": 0.2, "Consumer": 0.2, "Credit": 0.2, "Software": 0.2}
+  },
+  "moat": {
+    "share_weights": {"Scale": 1.0, "Network": 1.1, "Regulation": 0.9, "Brand": 1.0, "Cost": 0.8},
+    "price_weights": {"Scale": 0.03, "Network": 0.05, "Regulation": 0.04, "Brand": 0.06, "Cost": 0.02}
+  },
+  "families": {
+    "LandHousing": {"vc_base": 0.20, "fc_base": 0.10, "mu_markup": 0.20, "comp0": 1.20},
+    "FoodAgri": {"vc_base": 0.18, "fc_base": 0.09, "mu_markup": 0.18, "comp0": 1.10},
+    "EnergyUtil": {"vc_base": 0.24, "fc_base": 0.11, "mu_markup": 0.22, "comp0": 1.30},
+    "CapitalMfg": {"vc_base": 0.22, "fc_base": 0.12, "mu_markup": 0.20, "comp0": 1.20},
+    "Logistics": {"vc_base": 0.19, "fc_base": 0.10, "mu_markup": 0.19, "comp0": 1.10},
+    "Retail": {"vc_base": 0.17, "fc_base": 0.08, "mu_markup": 0.25, "comp0": 1.00},
+    "Finance": {"vc_base": 0.15, "fc_base": 0.09, "mu_markup": 0.27, "comp0": 1.00},
+    "Tech": {"vc_base": 0.14, "fc_base": 0.10, "mu_markup": 0.30, "comp0": 1.10}
+  },
+  "stances": {
+    "m_ps": {"Value": 0.85, "Balanced": 1.0, "Premium": 1.15},
+    "cap_rate": {"Build": 0.06, "Maintain": 0.03, "Sweat": 0.01},
+    "m_people": {"Hire": 1.15, "Hold": 1.0, "Cut": 0.85},
+    "eff_drift": {"Hire": 0.02, "Hold": 0.0, "Cut": -0.02}
+  },
+  "capacity_dynamics": {"h_up": 0.01, "h_down": 0.01, "k_build": 0.4, "k_wear": 0.2},
+  "risk": {
+    "cc_per_k": 0.03,
+    "compliance_multiplier": {"Comply": 1.5, "Edge": 1.0, "Ignore": 0.5},
+    "event_base": 0.02,
+    "event_add": {"Comply": 0.0, "Edge": 0.03, "Ignore": 0.08},
+    "event_cost_per_k": 0.1
+  },
+  "interest": {"base": 0.02, "lev_mult": 0.02, "holding_base": 0.015},
+  "tax": {"rate": 0.25},
+  "dividends": {
+    "family_payout": {"LandHousing": 0.25, "FoodAgri": 0.30, "EnergyUtil": 0.35, "CapitalMfg": 0.20, "Logistics": 0.25, "Retail": 0.30, "Finance": 0.35, "Tech": 0.15},
+    "posture_multiplier": {"Expand": 0.6, "Optimize": 1.0, "Harvest": 1.4}
+  },
+  "overload": {"k_log": 0.10, "BW0": 4.0, "BW_per_level": 1.2, "overhead_base": 3.0, "overhead_scale": 6.0},
+  "upgrades": {
+    "proc_discount_by_level": {"0": 0.0, "1": 0.01, "2": 0.02, "3": 0.03, "4": 0.04, "5": 0.05},
+    "talent_discount_by_level": {"0": 0.0, "1": 0.01, "2": 0.02, "3": 0.03, "4": 0.04, "5": 0.05}
+  },
+  "valuation": {"smoothing": 0.4, "pe_multiple": 8.0, "sales_floor_mult": 0.2, "book_floor_mult": 0.1},
+  "mna": {"friendly_premium": 0.2, "target_fraction": 0.2, "hostile_rate": 0.1, "integration_turns": 4, "integration_eff_penalty": 0.01, "synergy_step": 0.03, "synergy_cap": 0.08},
+  "regulation": {"heat_decay": 0.05, "deal_block_base": 0.05},
+  "entry": {"margin_threshold": 0.2},
+  "players": {"start_cash": 400.0}
+}
